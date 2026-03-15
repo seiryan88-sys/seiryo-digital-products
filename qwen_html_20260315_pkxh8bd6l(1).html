@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===== SEO META TAGS ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Digital Assets & Tools - Instant Download. Templates, Icons, Presets, and More.">
+    <meta name="keywords" content="digital products, templates, icons, presets, downloads, ecommerce, digital assets">
+    <meta name="author" content="DigitalDrop">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourstore.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourstore.com/">
+    <meta property="og:title" content="DigitalDrop | Premium Digital Assets">
+    <meta property="og:description" content="Premium Digital Assets & Tools - Instant Download">
+    <meta property="og:image" content="https://yourstore.com/og-image.jpg">
+    <meta property="og:site_name" content="DigitalDrop">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourstore.com/">
+    <meta name="twitter:title" content="DigitalDrop | Premium Digital Assets">
+    <meta name="twitter:description" content="Premium Digital Assets & Tools - Instant Download">
+    <meta name="twitter:image" content="https://yourstore.com/og-image.jpg">
+    
+    <!-- Additional -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Title -->
+    <title>DigitalDrop | Premium Digital Assets & Tools</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Stripe -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
+        
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        .hidden-section { display: none !important; }
+        
+        .tab-active { 
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); 
+            color: white; 
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+        .tab-inactive { 
+            background-color: #f1f5f9; 
+            color: #64748b; 
+        }
+        .tab-inactive:hover { background-color: #e2e8f0; }
+        
+        .upload-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        .upload-zone:hover { 
+            border-color: #4f46e5; 
+            background-color: #f5f3ff;
+            transform: scale(1.02);
+        }
+        .upload-zone.dragover { 
+            border-color: #4f46e5; 
+            background-color: #ede9fe;
+        }
+        
+        .file-preview {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .file-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .file-icon.pdf { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #dc2626; }
+        .file-icon.image { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); color: #2563eb; }
+        .file-icon.zip { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #d97706; }
+        .file-icon.doc { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); color: #1d4ed8; }
+        
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #4f46e5;
+            color: white;
+            padding: 12px 24px;
+            z-index: 100;
+            transition: top 0.3s;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .skip-link:focus { top: 0; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+        
+        .btn-stripe {
+            background: linear-gradient(135deg, #635bff 0%, #00d4ff 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-stripe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(99, 91, 255, 0.4);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-connected { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .status-disconnected { background: #ef4444; }
+        .status-testing { background: #f59e0b; animation: pulse 1s infinite; }
+        
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .slide-in { animation: slideIn 0.3s ease-out forwards; }
+    </style>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "DigitalDrop",
+      "url": "https://yourstore.com",
+      "description": "Premium Digital Assets & Tools - Instant Download",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://yourstore.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DigitalDrop",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://yourstore.com/logo.png"
+        }
+      }
+    }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-white to-indigo-50 text-slate-800">
+    <!-- Skip to main content (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-slate-200 shadow-sm" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-bolt text-white text-xl" aria-hidden="true"></i>
+                    </div>
+                    <a href="/" class="font-bold text-xl tracking-tight text-slate-900 hover:text-indigo-600 transition" aria-label="DigitalDrop Home">
+                        Digital<span class="gradient-text">Drop</span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <!-- Admin Links -->
+                    <div id="admin-links" class="hidden-section flex items-center space-x-2">
+                        <button onclick="app.toggleDashboard()" class="hidden sm:flex items-center px-3 py-2 text-sm text-slate-600 hover:text-indigo-600 font-medium transition rounded-lg hover:bg-indigo-50" aria-label="View Dashboard">
+                            <i class="fa-solid fa-chart-line mr-2" aria-hidden="true"></i> Dashboard
+                        </button>
+                        <button onclick="app.toggleSettings()" class="hidden sm:flex items-center px-3 py-2 text-sm text-slate-600 hover:text-indigo-600 font-medium transition rounded-lg hover:bg-indigo-50" aria-label="Store Settings">
+                            <i class="fa-solid fa-cog mr-2" aria-hidden="true"></i> Settings
+                        </button>
+                        <button onclick="app.toggleAdmin()" class="flex items-center px-4 py-2 text-sm text-white btn-primary font-medium rounded-lg" aria-label="Add Product">
+                            <i class="fa-solid fa-plus-circle mr-2" aria-hidden="true"></i> <span class="hidden sm:inline">Add Product</span>
+                        </button>
+                        <button onclick="app.logout()" class="flex items-center px-3 py-2 text-sm text-red-500 hover:text-red-700 font-medium transition rounded-lg hover:bg-red-50" aria-label="Logout">
+                            <i class="fa-solid fa-sign-out-alt mr-2" aria-hidden="true"></i> <span class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Login Button -->
+                    <div id="login-link">
+                        <button onclick="app.toggleLogin()" class="flex items-center px-4 py-2 text-sm text-slate-600 hover:text-indigo-600 font-medium transition rounded-lg hover:bg-indigo-50" aria-label="Admin Login">
+                            <i class="fa-solid fa-user mr-2" aria-hidden="true"></i> <span class="hidden sm:inline">Admin</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Cart -->
+                    <button onclick="app.toggleCart()" class="relative p-2 text-slate-600 hover:text-indigo-600 transition rounded-lg hover:bg-indigo-50" aria-label="Shopping Cart">
+                        <i class="fa-solid fa-shopping-bag text-xl" aria-hidden="true"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 text-xs font-bold leading-none text-white transform bg-red-500 rounded-full shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="relative bg-white overflow-hidden pt-32 pb-20" aria-labelledby="hero-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex items-center px-4 py-2 bg-indigo-50 rounded-full text-indigo-700 text-sm font-medium mb-6">
+                        <i class="fa-solid fa-sparkles mr-2" aria-hidden="true"></i>
+                        Premium Digital Assets
+                    </div>
+                    <h1 id="hero-heading" class="text-5xl tracking-tight font-extrabold text-slate-900 sm:text-6xl md:text-7xl mb-6 leading-tight">
+                        <span class="block" id="hero-title-1">Premium Digital</span>
+                        <span class="block gradient-text" id="hero-title-2">Assets & Tools</span>
+                    </h1>
+                    <p class="mt-6 max-w-2xl mx-auto text-lg text-slate-600 sm:text-xl leading-relaxed" id="hero-description">
+                        Instantly download high-quality templates, icons, presets, and software tools to boost your workflow. Trusted by 10,000+ creators worldwide.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="mt-10 max-w-2xl mx-auto">
+                        <div class="relative group">
+                            <input 
+                                type="search" 
+                                id="product-search"
+                                placeholder="Search products (e.g., UI Kit, Icons, Presets)..." 
+                                class="w-full px-8 py-5 rounded-2xl border-2 border-slate-200 focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 text-lg shadow-sm group-hover:border-indigo-300 transition"
+                                aria-label="Search products"
+                            >
+                            <button class="absolute right-6 top-1/2 transform -translate-y-1/2 text-indigo-600 hover:text-indigo-700 transition" aria-label="Search">
+                                <i class="fa-solid fa-search text-2xl" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="mt-12 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+                        <div>
+                            <div class="text-3xl font-bold text-indigo-600" id="stat-products">50+</div>
+                            <div class="text-sm text-slate-500 mt-1">Products</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-indigo-600" id="stat-customers">10K+</div>
+                            <div class="text-sm text-slate-500 mt-1">Customers</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-indigo-600" id="stat-rating">4.9★</div>
+                            <div class="text-sm text-slate-500 mt-1">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Background Blobs -->
+            <div class="absolute top-0 left-1/2 w-full -translate-x-1/2 h-full z-0 pointer-events-none opacity-40">
+                <div class="absolute top-20 left-10 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                <div class="absolute top-20 right-10 w-80 h-80 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                <div class="absolute top-40 left-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="bg-white py-20" aria-labelledby="features-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 id="features-heading" class="text-4xl font-bold text-slate-900 mb-4">Why Choose DigitalDrop?</h2>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">Everything you need to create amazing projects, delivered instantly.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="stat-card p-8 rounded-2xl text-center hover:shadow-xl transition">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-bolt text-3xl text-indigo-600" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-slate-900">Instant Download</h3>
+                        <p class="text-slate-600 leading-relaxed">Get your files immediately after purchase. No waiting, no delays. Start creating right away.</p>
+                    </div>
+                    <div class="stat-card p-8 rounded-2xl text-center hover:shadow-xl transition">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-shield-alt text-3xl text-green-600" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-slate-900">Secure Payment</h3>
+                        <p class="text-slate-600 leading-relaxed">All transactions are encrypted and processed securely via Stripe. Your data is safe.</p>
+                    </div>
+                    <div class="stat-card p-8 rounded-2xl text-center hover:shadow-xl transition">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-headset text-3xl text-purple-600" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-slate-900">24/7 Support</h3>
+                        <p class="text-slate-600 leading-relaxed">Our team is always ready to help you with any questions. We're here for you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="py-20 bg-gradient-to-br from-slate-50 via-white to-indigo-50" aria-labelledby="products-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-12 gap-4">
+                    <div>
+                        <h2 id="products-heading" class="text-4xl font-bold text-slate-900 mb-2">Latest Products</h2>
+                        <p class="text-slate-600">Handpicked digital assets for creators</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium shadow-lg shadow-indigo-200" onclick="app.filterProducts('all')">All</button>
+                        <button class="px-5 py-2.5 bg-white text-slate-600 hover:bg-indigo-50 rounded-xl text-sm font-medium border border-slate-200" onclick="app.filterProducts('templates')">Templates</button>
+                        <button class="px-5 py-2.5 bg-white text-slate-600 hover:bg-indigo-50 rounded-xl text-sm font-medium border border-slate-200" onclick="app.filterProducts('icons')">Icons</button>
+                        <button class="px-5 py-2.5 bg-white text-slate-600 hover:bg-indigo-50 rounded-xl text-sm font-medium border border-slate-200" onclick="app.filterProducts('presets')">Presets</button>
+                    </div>
+                </div>
+                
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" role="list" aria-label="Product list">
+                    <!-- Loading State -->
+                    <div class="flex justify-center items-center col-span-full py-16">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+                
+                <!-- No Products State -->
+                <div id="no-products" class="hidden text-center py-16">
+                    <i class="fa-solid fa-inbox text-6xl text-slate-300 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-xl font-semibold text-slate-700 mb-2">No products found</h3>
+                    <p class="text-slate-500">Check back soon for new arrivals!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="bg-white py-20" aria-labelledby="testimonials-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 id="testimonials-heading" class="text-4xl font-bold text-slate-900 mb-4">What Our Customers Say</h2>
+                    <p class="text-lg text-slate-600">Join thousands of satisfied creators</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-slate-50 to-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">"Amazing quality! The UI kit saved me hours of work. The files were well-organized and easy to customize. Highly recommended!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">SJ</div>
+                            <div class="ml-4">
+                                <p class="font-semibold text-slate-900">Sarah J.</p>
+                                <p class="text-sm text-slate-500">UI Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">"Best digital store I've used. Fast downloads, excellent products, and the support team is incredibly helpful. Will buy again!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold">MT</div>
+                            <div class="ml-4">
+                                <p class="font-semibold text-slate-900">Mike T.</p>
+                                <p class="text-sm text-slate-500">Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <i class="fa-solid fa-star-half-alt" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">"Great value for money. The presets transformed my photography workflow. Professional quality at an affordable price."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">EL</div>
+                            <div class="ml-4">
+                                <p class="font-semibold text-slate-900">Emma L.</p>
+                                <p class="text-sm text-slate-500">Photographer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 text-white py-16" role="contentinfo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-white text-xl"></i>
+                        </div>
+                        <span class="font-bold text-xl">DigitalDrop</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Premium digital assets for creators and professionals. Instant download, lifetime access.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://twitter.com/yourstore" class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600 transition" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://instagram.com/yourstore" class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600 transition" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://facebook.com/yourstore" class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600 transition" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="/products" class="hover:text-white transition">Products</a></li>
+                        <li><a href="/about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="/contact" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="/faq" class="hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Legal</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="/privacy" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="/terms" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="/refund" class="hover:text-white transition">Refund Policy</a></li>
+                        <li><a href="/license" class="hover:text-white transition">License</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Newsletter</h3>
+                    <p class="text-slate-400 text-sm mb-4">Subscribe for updates and exclusive offers.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <button type="submit" class="w-full btn-primary text-white font-medium rounded-lg">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-sm text-slate-400">
+                <p>&copy; <span id="current-year"></span> DigitalDrop. All rights reserved.</p>
+                <p class="mt-2">Made with <i class="fa-solid fa-heart text-red-500" aria-hidden="true"></i> for creators worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="login-panel" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="app.toggleLogin()" aria-hidden="true"></div>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-12 sm:align-middle sm:max-w-md sm:w-full">
+                <div class="bg-white px-8 pt-8 pb-8">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fa-solid fa-lock text-white text-2xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 id="login-title" class="text-2xl font-bold text-slate-900">Admin Login</h3>
+                        <p class="text-sm text-slate-500 mt-2">Access your dashboard</p>
+                    </div>
+                    <form id="login-form" class="space-y-5">
+                        <div>
+                            <label for="admin-username" class="block text-sm font-medium text-slate-700 mb-2">Username</label>
+                            <input type="text" id="admin-username" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Enter username">
+                        </div>
+                        <div>
+                            <label for="admin-password" class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+                            <input type="password" id="admin-password" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                            <i class="fa-solid fa-sign-in-alt mr-2" aria-hidden="true"></i> Login
+                        </button>
+                    </form>
+                    <div class="mt-6 text-center">
+                        <p class="text-xs text-slate-500">Default: RYAN OTIENO SEI / Ryan.12345</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD MODAL ===== -->
+    <div id="dashboard-panel" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="app.toggleDashboard()" aria-hidden="true"></div>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full">
+                <div class="bg-white">
+                    <div class="px-8 pt-8 pb-6">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold text-slate-900">
+                                <i class="fa-solid fa-chart-line mr-3 text-indigo-600" aria-hidden="true"></i>Admin Dashboard
+                            </h3>
+                            <button onclick="app.toggleDashboard()" class="text-slate-400 hover:text-slate-600 transition p-2 hover:bg-slate-100 rounded-lg" aria-label="Close Dashboard">
+                                <i class="fa-solid fa-times text-xl" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Dashboard Tabs -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <button onclick="app.switchTab('orders')" id="tab-orders" class="tab-active px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-receipt mr-2" aria-hidden="true"></i> Orders
+                            </button>
+                            <button onclick="app.switchTab('products')" id="tab-products" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-box mr-2" aria-hidden="true"></i> Products
+                            </button>
+                            <button onclick="app.switchTab('files')" id="tab-files" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-folder-open mr-2" aria-hidden="true"></i> Files
+                            </button>
+                            <button onclick="app.switchTab('analytics')" id="tab-analytics" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                                <i class="fa-solid fa-chart-pie mr-2" aria-hidden="true"></i> Analytics
+                            </button>
+                        </div>
+
+                        <!-- Orders Tab -->
+                        <div id="orders-tab" class="tab-content">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                                <div class="stat-card p-6 rounded-2xl">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="text-sm text-slate-500 mb-1">Total Orders</p>
+                                            <p class="text-3xl font-bold text-indigo-600" id="total-orders">0</p>
+                                        </div>
+                                        <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center">
+                                            <i class="fa-solid fa-receipt text-indigo-600 text-xl" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stat-card p-6 rounded-2xl">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="text-sm text-slate-500 mb-1">Total Revenue</p>
+                                            <p class="text-3xl font-bold text-green-600" id="total-revenue">$0.00</p>
+                                        </div>
+                                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                            <i class="fa-solid fa-dollar-sign text-green-600 text-xl" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stat-card p-6 rounded-2xl">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <p class="text-sm text-slate-500 mb-1">Products Sold</p>
+                                            <p class="text-3xl font-bold text-purple-600" id="products-sold">0</p>
+                                        </div>
+                                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                                            <i class="fa-solid fa-box text-purple-600 text-xl" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                <table class="min-w-full divide-y divide-slate-200">
+                                    <thead class="bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Order ID</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Items</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Total</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orders-table-body" class="bg-white divide-y divide-slate-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Products Tab -->
+                        <div id="products-tab" class="tab-content hidden-section">
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                <table class="min-w-full divide-y divide-slate-200">
+                                    <thead class="bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Product</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Price</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Files</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Sales</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body" class="bg-white divide-y divide-slate-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Files Tab -->
+                        <div id="files-tab" class="tab-content hidden-section">
+                            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-6">
+                                <p class="text-sm text-blue-800">
+                                    <i class="fa-solid fa-info-circle mr-2" aria-hidden="true"></i>
+                                    <strong>File Manager:</strong> View and manage all uploaded files for your products.
+                                </p>
+                            </div>
+                            <div id="files-list" class="space-y-3"></div>
+                        </div>
+
+                        <!-- Analytics Tab -->
+                        <div id="analytics-tab" class="tab-content hidden-section">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-8 text-white shadow-xl">
+                                    <h4 class="text-lg font-semibold mb-3 opacity-90">This Month</h4>
+                                    <p class="text-4xl font-bold mb-2" id="month-revenue">$0.00</p>
+                                    <p class="text-sm opacity-75">Total Revenue</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white shadow-xl">
+                                    <h4 class="text-lg font-semibold mb-3 opacity-90">Best Seller</h4>
+                                    <p class="text-2xl font-bold mb-2" id="best-seller">-</p>
+                                    <p class="text-sm opacity-75">Top Product</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SETTINGS MODAL (WITH STRIPE) ===== -->
+    <div id="settings-panel" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="app.toggleSettings()" aria-hidden="true"></div>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <div class="bg-white px-8 pt-8 pb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-slate-900">
+                            <i class="fa-solid fa-cog mr-3 text-indigo-600" aria-hidden="true"></i>Store Settings
+                        </h3>
+                        <button onclick="app.toggleSettings()" class="text-slate-400 hover:text-slate-600 transition p-2 hover:bg-slate-100 rounded-lg" aria-label="Close Settings">
+                            <i class="fa-solid fa-times text-xl" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Settings Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button onclick="app.switchSettingsTab('general')" id="settings-tab-general" class="tab-active px-4 py-2 rounded-xl text-xs font-medium transition">General</button>
+                        <button onclick="app.switchSettingsTab('stripe')" id="settings-tab-stripe" class="tab-inactive px-4 py-2 rounded-xl text-xs font-medium transition">
+                            <i class="fa-brands fa-stripe mr-1" aria-hidden="true"></i> Stripe
+                        </button>
+                        <button onclick="app.switchSettingsTab('security')" id="settings-tab-security" class="tab-inactive px-4 py-2 rounded-xl text-xs font-medium transition">Security</button>
+                        <button onclick="app.switchSettingsTab('seo')" id="settings-tab-seo" class="tab-inactive px-4 py-2 rounded-xl text-xs font-medium transition">SEO</button>
+                        <button onclick="app.switchSettingsTab('email')" id="settings-tab-email" class="tab-inactive px-4 py-2 rounded-xl text-xs font-medium transition">Email</button>
+                    </div>
+
+                    <!-- General Settings -->
+                    <form id="settings-form-general" class="space-y-5">
+                        <div>
+                            <label for="setting-store-name" class="block text-sm font-medium text-slate-700 mb-2">Store Name</label>
+                            <input type="text" id="setting-store-name" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="DigitalDrop">
+                        </div>
+                        <div>
+                            <label for="setting-domain" class="block text-sm font-medium text-slate-700 mb-2">Domain/Website URL</label>
+                            <input type="url" id="setting-domain" placeholder="https://yourstore.com" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="setting-hero-1" class="block text-sm font-medium text-slate-700 mb-2">Hero Title Line 1</label>
+                            <input type="text" id="setting-hero-1" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Premium Digital">
+                        </div>
+                        <div>
+                            <label for="setting-hero-2" class="block text-sm font-medium text-slate-700 mb-2">Hero Title Line 2</label>
+                            <input type="text" id="setting-hero-2" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Assets & Tools">
+                        </div>
+                        <div>
+                            <label for="setting-hero-desc" class="block text-sm font-medium text-slate-700 mb-2">Hero Description</label>
+                            <textarea id="setting-hero-desc" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Describe your store..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                            Save General Settings
+                        </button>
+                    </form>
+
+                    <!-- Stripe Settings -->
+                    <form id="settings-form-stripe" class="space-y-5 hidden-section">
+                        <!-- Connection Status -->
+                        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-semibold text-slate-900">
+                                    <i class="fa-brands fa-stripe text-indigo-600 mr-2" aria-hidden="true"></i>Stripe Connection
+                                </h4>
+                                <div class="flex items-center">
+                                    <span id="stripe-status-indicator" class="status-indicator status-disconnected"></span>
+                                    <span id="stripe-status-text" class="text-sm text-slate-600">Not Connected</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                <i class="fa-solid fa-info-circle mr-1" aria-hidden="true"></i>
+                                Get your API keys from <a href="https://dashboard.stripe.com/apikeys" target="_blank" class="text-indigo-600 hover:underline">Stripe Dashboard</a>
+                            </p>
+                        </div>
+
+                        <!-- Mode Toggle -->
+                        <div class="flex items-center justify-between bg-slate-50 rounded-xl p-4">
+                            <div>
+                                <p class="font-medium text-slate-900">Payment Mode</p>
+                                <p class="text-xs text-slate-500">Test mode uses test cards only</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="stripe-mode-toggle" class="sr-only peer" onchange="app.toggleStripeMode()">
+                                <div class="w-14 h-7 bg-gray-300 peer-focus:ring-4 peer-focus:ring-indigo-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-indigo-600"></div>
+                                <span class="ml-3 text-sm font-medium text-slate-700" id="stripe-mode-label">Test</span>
+                            </label>
+                        </div>
+
+                        <!-- API Keys -->
+                        <div>
+                            <label for="stripe-publishable-key" class="block text-sm font-medium text-slate-700 mb-2">
+                                <i class="fa-solid fa-key mr-1 text-indigo-600" aria-hidden="true"></i> Publishable Key
+                            </label>
+                            <input type="text" id="stripe-publishable-key" placeholder="pk_test_..." class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-sm">
+                            <p class="text-xs text-slate-500 mt-1">Starts with pk_test_ or pk_live_</p>
+                        </div>
+
+                        <div>
+                            <label for="stripe-secret-key" class="block text-sm font-medium text-slate-700 mb-2">
+                                <i class="fa-solid fa-lock mr-1 text-indigo-600" aria-hidden="true"></i> Secret Key
+                            </label>
+                            <input type="password" id="stripe-secret-key" placeholder="sk_test_..." class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-sm">
+                            <p class="text-xs text-slate-500 mt-1">Starts with sk_test_ or sk_live_ (stored securely)</p>
+                        </div>
+
+                        <!-- Test Connection Button -->
+                        <button type="button" onclick="app.testStripeConnection()" class="w-full btn-stripe text-white font-semibold py-3.5 rounded-xl">
+                            <i class="fa-solid fa-plug mr-2" aria-hidden="true"></i> Test Connection
+                        </button>
+
+                        <!-- Save Button -->
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl">
+                            <i class="fa-solid fa-save mr-2" aria-hidden="true"></i> Save Stripe Settings
+                        </button>
+
+                        <!-- Security Notice -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+                            <p class="text-xs text-yellow-800">
+                                <i class="fa-solid fa-shield-alt mr-1" aria-hidden="true"></i>
+                                <strong>Security:</strong> Your keys are stored locally in your browser. For production, use a backend server.
+                            </p>
+                        </div>
+                    </form>
+
+                    <!-- Security Settings -->
+                    <form id="settings-form-security" class="space-y-5 hidden-section">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-5 mb-4">
+                            <p class="text-sm text-yellow-800">
+                                <i class="fa-solid fa-shield-alt mr-2" aria-hidden="true"></i>
+                                <strong>Security:</strong> Change your admin password regularly for better security.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="current-password" class="block text-sm font-medium text-slate-700 mb-2">Current Password</label>
+                            <input type="password" id="current-password" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="new-password" class="block text-sm font-medium text-slate-700 mb-2">New Password</label>
+                            <input type="password" id="new-password" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="confirm-password" class="block text-sm font-medium text-slate-700 mb-2">Confirm New Password</label>
+                            <input type="password" id="confirm-password" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                            Change Password
+                        </button>
+                    </form>
+
+                    <!-- SEO Settings -->
+                    <form id="settings-form-seo" class="space-y-5 hidden-section">
+                        <div class="bg-green-50 border border-green-200 rounded-2xl p-5 mb-4">
+                            <p class="text-sm text-green-800">
+                                <i class="fa-solid fa-check-circle mr-2" aria-hidden="true"></i>
+                                <strong>SEO Status:</strong> Automated SEO is enabled and optimized
+                            </p>
+                        </div>
+                        <div>
+                            <label for="seo-meta-title" class="block text-sm font-medium text-slate-700 mb-2">Meta Title</label>
+                            <input type="text" id="seo-meta-title" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="DigitalDrop | Premium Assets">
+                        </div>
+                        <div>
+                            <label for="seo-meta-description" class="block text-sm font-medium text-slate-700 mb-2">Meta Description</label>
+                            <textarea id="seo-meta-description" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Describe your store for search engines..."></textarea>
+                        </div>
+                        <div>
+                            <label for="seo-keywords" class="block text-sm font-medium text-slate-700 mb-2">Meta Keywords</label>
+                            <input type="text" id="seo-keywords" placeholder="digital, products, download, templates" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="seo-google-analytics" class="block text-sm font-medium text-slate-700 mb-2">Google Analytics ID</label>
+                            <input type="text" id="seo-google-analytics" placeholder="G-XXXXXXXXXX" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                            Save SEO Settings
+                        </button>
+                    </form>
+
+                    <!-- Email Settings -->
+                    <form id="settings-form-email" class="space-y-5 hidden-section">
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-4">
+                            <p class="text-sm text-blue-800">
+                                <i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>
+                                <strong>Email Notifications:</strong> Configure where order notifications are sent.
+                            </p>
+                        </div>
+                        <div>
+                            <label for="admin-email" class="block text-sm font-medium text-slate-700 mb-2">Admin Email</label>
+                            <input type="email" id="admin-email" placeholder="you@yourstore.com" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="support-email" class="block text-sm font-medium text-slate-700 mb-2">Customer Support Email</label>
+                            <input type="email" id="support-email" placeholder="support@yourstore.com" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="email-notifications" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded">
+                            <label for="email-notifications" class="ml-3 text-sm text-slate-700">Enable order email notifications</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="email-receipts" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded" checked>
+                            <label for="email-receipts" class="ml-3 text-sm text-slate-700">Send receipt to customers</label>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                            Save Email Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD PRODUCT MODAL ===== -->
+    <div id="admin-panel" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="app.toggleAdmin()" aria-hidden="true"></div>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <div class="bg-white">
+                    <div class="px-8 pt-8 pb-8">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold text-slate-900">
+                                <i class="fa-solid fa-plus-circle mr-3 text-indigo-600" aria-hidden="true"></i>Add New Product
+                            </h3>
+                            <button onclick="app.toggleAdmin()" class="text-slate-400 hover:text-slate-600 transition p-2 hover:bg-slate-100 rounded-lg" aria-label="Close">
+                                <i class="fa-solid fa-times text-xl" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <form id="add-product-form" class="space-y-6">
+                            <div class="grid grid-cols-2 gap-5">
+                                <div>
+                                    <label for="p-name" class="block text-sm font-medium text-slate-700 mb-2">Product Name *</label>
+                                    <input type="text" id="p-name" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., UI Kit Pro">
+                                </div>
+                                <div>
+                                    <label for="p-price" class="block text-sm font-medium text-slate-700 mb-2">Price ($) *</label>
+                                    <input type="number" id="p-price" step="0.01" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="29.99">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="p-desc" class="block text-sm font-medium text-slate-700 mb-2">Description *</label>
+                                <textarea id="p-desc" rows="4" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Describe your product..."></textarea>
+                            </div>
+
+                            <!-- Product Image Upload -->
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">
+                                    <i class="fa-solid fa-image mr-2 text-indigo-600" aria-hidden="true"></i> Product Image
+                                </label>
+                                <div class="upload-zone" id="image-upload-zone" onclick="document.getElementById('p-image-input').click()">
+                                    <i class="fa-solid fa-cloud-upload-alt text-4xl text-slate-400 mb-3" aria-hidden="true"></i>
+                                    <p class="text-sm text-slate-600 font-medium">Click to upload or drag and drop</p>
+                                    <p class="text-xs text-slate-500 mt-1">PNG, JPG, GIF up to 5MB</p>
+                                    <input type="file" id="p-image-input" accept="image/*" class="hidden" onchange="app.handleImageUpload(event)">
+                                </div>
+                                <div id="image-preview-container" class="mt-3"></div>
+                            </div>
+
+                            <!-- Digital Files Upload -->
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">
+                                    <i class="fa-solid fa-file-download mr-2 text-indigo-600" aria-hidden="true"></i> Digital Files (PDF, ZIP, etc.)
+                                </label>
+                                <p class="text-xs text-slate-500 mb-3">These files will be available for download after purchase</p>
+                                <div class="upload-zone" id="file-upload-zone" onclick="document.getElementById('p-files-input').click()">
+                                    <i class="fa-solid fa-cloud-upload-alt text-4xl text-slate-400 mb-3" aria-hidden="true"></i>
+                                    <p class="text-sm text-slate-600 font-medium">Click to upload files</p>
+                                    <p class="text-xs text-slate-500 mt-1">PDF, ZIP, DOC, DOCX up to 50MB each</p>
+                                    <input type="file" id="p-files-input" accept=".pdf,.zip,.doc,.docx,.xlsx,.ppt,.pptx" multiple class="hidden" onchange="app.handleFilesUpload(event)">
+                                </div>
+                                <div id="files-preview-container" class="space-y-2 mt-3"></div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-5">
+                                <div>
+                                    <label for="p-category" class="block text-sm font-medium text-slate-700 mb-2">Category</label>
+                                    <select id="p-category" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                        <option value="templates">Templates</option>
+                                        <option value="icons">Icons</option>
+                                        <option value="presets">Presets</option>
+                                        <option value="fonts">Fonts</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="p-license" class="block text-sm font-medium text-slate-700 mb-2">License Type</label>
+                                    <select id="p-license" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                        <option value="personal">Personal Use</option>
+                                        <option value="commercial">Commercial Use</option>
+                                        <option value="extended">Extended License</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
+                                <p class="text-sm text-indigo-800">
+                                    <i class="fa-solid fa-info-circle mr-2" aria-hidden="true"></i>
+                                    <strong>Note:</strong> Files are stored locally in this demo. For production, use cloud storage (AWS S3, Cloudinary, etc.)
+                                </p>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-xl transition text-lg">
+                                <i class="fa-solid fa-check mr-2" aria-hidden="true"></i> Publish Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div id="cart-sidebar" class="fixed inset-0 z-[100] overflow-hidden hidden" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" onclick="app.toggleCart()"></div>
+            <div class="fixed inset-y-0 right-0 pl-10 max-w-full flex">
+                <div class="w-screen max-w-md">
+                    <div class="h-full flex flex-col bg-white shadow-2xl overflow-y-scroll slide-in">
+                        <div class="flex-1 py-6 overflow-y-auto px-6">
+                            <div class="flex items-start justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-slate-900">Shopping Cart</h2>
+                                <button onclick="app.toggleCart()" class="text-slate-400 hover:text-slate-600 transition p-2 hover:bg-slate-100 rounded-lg" aria-label="Close cart">
+                                    <i class="fa-solid fa-times text-xl" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div id="cart-items-container">
+                                <ul id="cart-items" role="list" class="space-y-4"></ul>
+                            </div>
+                        </div>
+                        <div class="border-t border-slate-200 py-6 px-6 bg-slate-50">
+                            <div class="flex justify-between text-base font-semibold text-slate-900 mb-2">
+                                <p>Subtotal</p>
+                                <p id="cart-total">$0.00</p>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-6">Shipping and taxes calculated at checkout.</p>
+                            <button onclick="app.checkout()" class="w-full btn-primary text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-xl transition text-lg">
+                                <i class="fa-solid fa-credit-card mr-2" aria-hidden="true"></i> Checkout with Stripe
+                            </button>
+                            <button onclick="app.toggleCart()" class="w-full mt-3 text-slate-600 font-medium py-3 rounded-xl hover:bg-slate-100 transition">
+                                Continue Shopping
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DOWNLOAD MODAL ===== -->
+    <div id="download-panel" class="hidden fixed inset-0 z-[100] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm"></div>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-8 pt-8 pb-8">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fa-solid fa-check-circle text-white text-4xl" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Purchase Complete!</h3>
+                        <p class="text-slate-600">Your files are ready for download</p>
+                    </div>
+                    <div id="download-files-list" class="space-y-3 mb-6"></div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-6">
+                        <p class="text-sm text-blue-800">
+                            <i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>
+                            A download link has been sent to your email.
+                        </p>
+                    </div>
+                    <button onclick="document.getElementById('download-panel').classList.add('hidden')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl transform translate-y-24 transition-transform duration-300 z-[150] flex items-center space-x-3" role="alert" aria-live="polite">
+        <i class="fa-solid fa-check-circle text-green-400 text-xl" aria-hidden="true"></i>
+        <span id="toast-message">Item added to cart</span>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MAIN APPLICATION =====
+        class App {
+            constructor() {
+                this.products = [];
+                this.cart = [];
+                this.isAdminLoggedIn = false;
+                this.adminCredentials = JSON.parse(localStorage.getItem('adminCredentials')) || {
+                    username: 'RYAN OTIENO SEI',
+                    password: 'Ryan.12345',
+                };
+                this.tempImageBase64 = '';
+                this.tempFiles = [];
+                this.stripeConfig = JSON.parse(localStorage.getItem('stripeConfig')) || {
+                    publishableKey: '',
+                    secretKey: '',
+                    mode: 'test',
+                    connected: false
+                };
+                this.orders = JSON.parse(localStorage.getItem('orders')) || [];
+                this.init();
+            }
+
+            init() {
+                this.loadProducts();
+                this.loadCart();
+                this.loadSettings();
+                this.checkAuth();
+                this.setupEventListeners();
+                this.initSEO();
+                document.getElementById('current-year').textContent = new Date().getFullYear();
+                this.updateStripeStatus();
+                console.log('🚀 DigitalDrop Initialized');
+            }
+
+            loadProducts() {
+                const stored = localStorage.getItem('products');
+                if (stored) {
+                    this.products = JSON.parse(stored);
+                } else {
+                    this.products = [
+                        { 
+                            id: 1, 
+                            name: 'Ultimate UI Kit', 
+                            price: 29.00, 
+                            image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=800', 
+                            description: 'Complete UI kit for modern web apps with 500+ components.', 
+                            sales: 0,
+                            category: 'templates',
+                            license: 'commercial',
+                            files: [
+                                { name: 'UI-Kit-Full.zip', size: 45200000, type: 'zip' },
+                                { name: 'Documentation.pdf', size: 2100000, type: 'pdf' }
+                            ]
+                        },
+                        { 
+                            id: 2, 
+                            name: '3D Icon Pack', 
+                            price: 15.50, 
+                            image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800', 
+                            description: '50 high quality 3D icons in PNG format.', 
+                            sales: 0,
+                            category: 'icons',
+                            license: 'personal',
+                            files: [
+                                { name: '3D-Icons-Pack.zip', size: 128500000, type: 'zip' }
+                            ]
+                        },
+                        { 
+                            id: 3, 
+                            name: 'Pro Lightroom Presets', 
+                            price: 45.00, 
+                            image: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800', 
+                            description: 'Make your photos pop with these professional presets.', 
+                            sales: 0,
+                            category: 'presets',
+                            license: 'personal',
+                            files: [
+                                { name: 'Lightroom-Presets.zip', size: 15300000, type: 'zip' },
+                                { name: 'Installation-Guide.pdf', size: 1200000, type: 'pdf' }
+                            ]
+                        }
+                    ];
+                    this.saveProducts();
+                }
+                this.renderProducts();
+            }
+
+            saveProducts() {
+                localStorage.setItem('products', JSON.stringify(this.products));
+            }
+
+            loadCart() {
+                this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+                this.renderCart();
+            }
+
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+            }
+
+            loadSettings() {
+                const settings = JSON.parse(localStorage.getItem('storeSettings')) || {
+                    storeName: 'DigitalDrop',
+                    domain: 'https://yourstore.com',
+                    heroTitle1: 'Premium Digital',
+                    heroTitle2: 'Assets & Tools',
+                    heroDescription: 'Instantly download high-quality templates, icons, and software tools to boost your workflow.'
+                };
+                this.applySettings(settings);
+            }
+
+            applySettings(settings) {
+                document.getElementById('setting-store-name').value = settings.storeName || '';
+                document.getElementById('setting-domain').value = settings.domain || '';
+                document.getElementById('setting-hero-1').value = settings.heroTitle1 || '';
+                document.getElementById('setting-hero-2').value = settings.heroTitle2 || '';
+                document.getElementById('setting-hero-desc').value = settings.heroDescription || '';
+                
+                if (settings.heroTitle1) document.getElementById('hero-title-1').textContent = settings.heroTitle1;
+                if (settings.heroTitle2) document.getElementById('hero-title-2').textContent = settings.heroTitle2;
+                if (settings.heroDescription) document.getElementById('hero-description').textContent = settings.heroDescription;
+            }
+
+            checkAuth() {
+                const isAdmin = localStorage.getItem('isAdminLoggedIn') === 'true';
+                if (isAdmin) {
+                    this.isAdminLoggedIn = true;
+                    this.updateAdminUI();
+                }
+            }
+
+            updateAdminUI() {
+                document.getElementById('admin-links').classList.remove('hidden-section');
+                document.getElementById('login-link').classList.add('hidden-section');
+            }
+
+            setupEventListeners() {
+                document.getElementById('login-form')?.addEventListener('submit', (e) => this.handleLogin(e));
+                document.getElementById('product-search')?.addEventListener('input', (e) => this.searchProducts(e.target.value));
+                document.getElementById('settings-form-general')?.addEventListener('submit', (e) => this.saveSettings(e));
+                document.getElementById('settings-form-stripe')?.addEventListener('submit', (e) => this.saveStripeSettings(e));
+                document.getElementById('settings-form-security')?.addEventListener('submit', (e) => this.changePassword(e));
+                document.getElementById('settings-form-seo')?.addEventListener('submit', (e) => this.saveSEOSettings(e));
+                document.getElementById('settings-form-email')?.addEventListener('submit', (e) => this.saveEmailSettings(e));
+                document.getElementById('add-product-form')?.addEventListener('submit', (e) => this.addProduct(e));
+            }
+
+            initSEO() {
+                const seoSettings = JSON.parse(localStorage.getItem('seoSettings')) || {};
+                if (seoSettings.metaTitle) document.title = seoSettings.metaTitle;
+                if (seoSettings.metaDescription) {
+                    const metaDesc = document.querySelector('meta[name="description"]');
+                    if (metaDesc) metaDesc.setAttribute('content', seoSettings.metaDescription);
+                }
+                
+                if (seoSettings.gaId && seoSettings.gaId !== 'G-XXXXXXXXXX') {
+                    const script = document.createElement('script');
+                    script.async = true;
+                    script.src = `https://www.googletagmanager.com/gtag/js?id=${seoSettings.gaId}`;
+                    document.head.appendChild(script);
+                    
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', seoSettings.gaId);
+                }
+                
+                console.log('✅ SEO Initialized');
+            }
+
+            handleLogin(e) {
+                e.preventDefault();
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+
+                if (username === this.adminCredentials.username && password === this.adminCredentials.password) {
+                    this.isAdminLoggedIn = true;
+                    localStorage.setItem('isAdminLoggedIn', 'true');
+                    this.updateAdminUI();
+                    this.toggleLogin();
+                    this.showToast('Welcome back, Admin!');
+                    e.target.reset();
+                } else {
+                    alert('Invalid credentials!');
+                }
+            }
+
+            renderProducts(filter = 'all') {
+                const grid = document.getElementById('product-grid');
+                const noProducts = document.getElementById('no-products');
+                
+                let filtered = this.products;
+                if (filter !== 'all') {
+                    filtered = this.products.filter(p => p.category === filter);
+                }
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    noProducts.classList.remove('hidden');
+                    return;
+                }
+
+                noProducts.classList.add('hidden');
+                grid.innerHTML = filtered.map((product, index) => `
+                    <article class="product-card bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden flex flex-col fade-in" style="animation-delay: ${index * 0.1}s" itemscope itemtype="https://schema.org/Product">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="${product.image}" alt="${product.name}" itemprop="image" class="w-full h-full object-cover" loading="lazy">
+                            <div class="absolute top-4 right-4 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl text-sm font-bold text-slate-900 shadow-lg" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                                <span itemprop="price" content="${product.price}">$${product.price.toFixed(2)}</span>
+                                <meta itemprop="priceCurrency" content="USD">
+                            </div>
+                            ${product.files?.length > 0 ? `
+                                <div class="absolute bottom-4 left-4 bg-indigo-600/95 backdrop-blur px-3 py-1.5 rounded-xl text-xs text-white font-medium shadow-lg">
+                                    <i class="fa-solid fa-download mr-1.5" aria-hidden="true"></i>${product.files.length} files
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-lg font-bold text-slate-900" itemprop="name">${product.name}</h3>
+                                <span class="text-xs px-3 py-1 bg-slate-100 rounded-full text-slate-600 font-medium capitalize">${product.category || 'other'}</span>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-4 flex-1 leading-relaxed" itemprop="description">${product.description}</p>
+                            ${product.files?.length > 0 ? `
+                                <div class="mb-5 text-xs text-slate-500 bg-slate-50 rounded-xl p-3">
+                                    <i class="fa-solid fa-folder mr-2 text-indigo-600" aria-hidden="true"></i>
+                                    ${product.files.map(f => f.name).join(', ')}
+                                </div>
+                            ` : ''}
+                            <button onclick="app.addToCart(${product.id})" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition flex justify-center items-center gap-2" aria-label="Add ${product.name} to cart">
+                                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+
+                if (filtered.length > 0) {
+                    this.updateStructuredData(filtered[0]);
+                }
+            }
+
+            filterProducts(category) {
+                this.renderProducts(category);
+            }
+
+            searchProducts(query) {
+                const filtered = this.products.filter(p => 
+                    p.name.toLowerCase().includes(query.toLowerCase()) ||
+                    p.description.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                const grid = document.getElementById('product-grid');
+                const noProducts = document.getElementById('no-products');
+                
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    noProducts.classList.remove('hidden');
+                } else {
+                    noProducts.classList.add('hidden');
+                    grid.innerHTML = filtered.map(product => `
+                        <article class="product-card bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy">
+                                <div class="absolute top-4 right-4 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl text-sm font-bold text-slate-900 shadow-lg">
+                                    $${product.price.toFixed(2)}
+                                </div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-lg font-bold text-slate-900 mb-2">${product.name}</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">${product.description}</p>
+                                <button onclick="app.addToCart(${product.id})" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition">
+                                    <i class="fa-solid fa-cart-plus mr-2"></i> Add to Cart
+                                </button>
+                            </div>
+                        </article>
+                    `).join('');
+                }
+            }
+
+            renderCart() {
+                const cartList = document.getElementById('cart-items');
+                const totalEl = document.getElementById('cart-total');
+                const countEl = document.getElementById('cart-count');
+
+                if (!cartList || !totalEl || !countEl) return;
+
+                countEl.innerText = this.cart.length;
+
+                if (this.cart.length === 0) {
+                    cartList.innerHTML = `
+                        <li class="text-center py-12">
+                            <i class="fa-solid fa-shopping-cart text-6xl text-slate-300 mb-4" aria-hidden="true"></i>
+                            <p class="text-slate-500 text-lg">Your cart is empty</p>
+                            <button onclick="app.toggleCart()" class="mt-4 text-indigo-600 font-medium hover:text-indigo-700">Continue Shopping</button>
+                        </li>
+                    `;
+                    totalEl.innerText = '$0.00';
+                    return;
+                }
+
+                let total = 0;
+                cartList.innerHTML = this.cart.map((item, index) => {
+                    total += item.price;
+                    return `
+                        <li class="flex py-4 bg-white rounded-2xl border border-slate-200 p-4">
+                            <div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border border-slate-200">
+                                <img src="${item.image}" alt="${item.name}" class="h-full w-full object-cover object-center" loading="lazy">
+                            </div>
+                            <div class="ml-4 flex flex-1 flex-col">
+                                <div>
+                                    <div class="flex justify-between text-base font-semibold text-slate-900">
+                                        <h3>${item.name}</h3>
+                                        <p class="ml-4">$${item.price.toFixed(2)}</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-1 items-end justify-between text-sm">
+                                    <p class="text-slate-500">${item.files?.length || 0} files</p>
+                                    <button onclick="app.removeFromCart(${index})" type="button" class="font-medium text-red-600 hover:text-red-700 transition">Remove</button>
+                                </div>
+                            </div>
+                        </li>
+                    `;
+                }).join('');
+
+                totalEl.innerText = '$' + total.toFixed(2);
+            }
+
+            addToCart(id) {
+                const product = this.products.find(p => p.id === id);
+                if (product) {
+                    this.cart.push(product);
+                    this.saveCart();
+                    this.renderCart();
+                    this.showToast('Item added to cart');
+                }
+            }
+
+            removeFromCart(index) {
+                this.cart.splice(index, 1);
+                this.saveCart();
+                this.renderCart();
+                this.showToast('Item removed');
+            }
+
+            // Stripe Functions
+            toggleStripeMode() {
+                const toggle = document.getElementById('stripe-mode-toggle');
+                const label = document.getElementById('stripe-mode-label');
+                this.stripeConfig.mode = toggle.checked ? 'live' : 'test';
+                label.textContent = toggle.checked ? 'Live' : 'Test';
+                this.saveStripeConfig();
+            }
+
+            testStripeConnection() {
+                const publishableKey = document.getElementById('stripe-publishable-key').value.trim();
+                const secretKey = document.getElementById('stripe-secret-key').value.trim();
+
+                if (!publishableKey) {
+                    alert('Please enter your Publishable Key');
+                    return;
+                }
+
+                if (!publishableKey.startsWith('pk_')) {
+                    alert('Invalid Publishable Key. Should start with pk_test_ or pk_live_');
+                    return;
+                }
+
+                if (secretKey && !secretKey.startsWith('sk_')) {
+                    alert('Invalid Secret Key. Should start with sk_test_ or sk_live_');
+                    return;
+                }
+
+                this.stripeConfig.publishableKey = publishableKey;
+                this.stripeConfig.secretKey = secretKey;
+                this.stripeConfig.connected = true;
+                this.saveStripeConfig();
+
+                try {
+                    const stripe = Stripe(publishableKey);
+                    this.showToast('✅ Stripe Connected Successfully!');
+                    console.log('Stripe initialized:', stripe);
+                } catch (error) {
+                    console.error('Stripe initialization error:', error);
+                    this.showToast('❌ Connection Failed. Check your keys.');
+                    this.stripeConfig.connected = false;
+                    this.saveStripeConfig();
+                }
+
+                this.updateStripeStatus();
+            }
+
+            saveStripeConfig() {
+                localStorage.setItem('stripeConfig', JSON.stringify(this.stripeConfig));
+                this.updateStripeStatus();
+            }
+
+            updateStripeStatus() {
+                const indicator = document.getElementById('stripe-status-indicator');
+                const text = document.getElementById('stripe-status-text');
+                
+                if (this.stripeConfig.publishableKey && this.stripeConfig.connected) {
+                    indicator.className = 'status-indicator status-connected';
+                    text.textContent = 'Connected';
+                } else if (this.stripeConfig.publishableKey) {
+                    indicator.className = 'status-indicator status-testing';
+                    text.textContent = 'Testing...';
+                } else {
+                    indicator.className = 'status-indicator status-disconnected';
+                    text.textContent = 'Not Connected';
+                }
+            }
+
+            // Image & File Upload
+            handleImageUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Image file is too large. Maximum size is 5MB.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.tempImageBase64 = e.target.result;
+                    document.getElementById('image-preview-container').innerHTML = `
+                        <div class="file-preview">
+                            <div class="file-icon image">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">${file.name}</p>
+                                <p class="text-xs text-slate-500">${this.formatFileSize(file.size)}</p>
+                            </div>
+                            <button type="button" onclick="app.removeImage()" class="text-red-500 hover:text-red-700 transition">
+                                <i class="fa-solid fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            handleFilesUpload(event) {
+                const files = event.target.files;
+                if (!files.length) return;
+
+                Array.from(files).forEach(file => {
+                    if (file.size > 50 * 1024 * 1024) {
+                        alert(`${file.name} is too large. Maximum size is 50MB.`);
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const fileData = {
+                            name: file.name,
+                            size: file.size,
+                            type: this.getFileType(file.name),
+                            base64: e.target.result,
+                        };
+                        this.tempFiles.push(fileData);
+                        this.renderFilesPreview();
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            renderFilesPreview() {
+                const container = document.getElementById('files-preview-container');
+                if (this.tempFiles.length === 0) {
+                    container.innerHTML = '';
+                    return;
+                }
+
+                container.innerHTML = this.tempFiles.map((file, index) => `
+                    <div class="file-preview">
+                        <div class="file-icon ${file.type}">
+                            <i class="fa-solid fa-${this.getFileIcon(file.type)}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-slate-900">${file.name}</p>
+                            <p class="text-xs text-slate-500">${this.formatFileSize(file.size)}</p>
+                        </div>
+                        <button type="button" onclick="app.removeFile(${index})" class="text-red-500 hover:text-red-700 transition">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            removeImage() {
+                this.tempImageBase64 = '';
+                document.getElementById('image-preview-container').innerHTML = '';
+                document.getElementById('p-image-input').value = '';
+            }
+
+            removeFile(index) {
+                this.tempFiles.splice(index, 1);
+                this.renderFilesPreview();
+            }
+
+            getFileType(filename) {
+                const ext = filename.split('.').pop().toLowerCase();
+                if (['pdf'].includes(ext)) return 'pdf';
+                if (['zip', 'rar', '7z'].includes(ext)) return 'zip';
+                if (['doc', 'docx'].includes(ext)) return 'doc';
+                return 'doc';
+            }
+
+            getFileIcon(type) {
+                const icons = { pdf: 'file-pdf', zip: 'file-archive', doc: 'file-word', image: 'image' };
+                return icons[type] || 'file';
+            }
+
+            formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            addProduct(e) {
+                e.preventDefault();
+                if (!this.isAdminLoggedIn) {
+                    alert('Please login as admin first!');
+                    this.toggleLogin();
+                    return;
+                }
+
+                const name = document.getElementById('p-name').value;
+                const price = parseFloat(document.getElementById('p-price').value);
+                const description = document.getElementById('p-desc').value;
+                const category = document.getElementById('p-category').value;
+                const license = document.getElementById('p-license').value;
+
+                const image = this.tempImageBase64 || 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=800';
+
+                const files = this.tempFiles.map(f => ({
+                    name: f.name,
+                    size: f.size,
+                    type: f.type,
+                }));
+
+                const newProduct = { 
+                    id: Date.now(), 
+                    name, 
+                    price, 
+                    image, 
+                    description, 
+                    sales: 0,
+                    category,
+                    license,
+                    files
+                };
+
+                this.products.unshift(newProduct);
+                this.saveProducts();
+                this.renderProducts();
+                this.toggleAdmin();
+                e.target.reset();
+                this.tempImageBase64 = '';
+                this.tempFiles = [];
+                document.getElementById('image-preview-container').innerHTML = '';
+                document.getElementById('files-preview-container').innerHTML = '';
+                this.showToast('Product published successfully!');
+            }
+
+            checkout() {
+                if (this.cart.length === 0) {
+                    alert('Cart is empty!');
+                    return;
+                }
+
+                if (!this.stripeConfig.connected || !this.stripeConfig.publishableKey) {
+                    alert('⚠️ Stripe not connected!\n\nPlease go to Settings → Stripe and add your API keys first.');
+                    this.toggleSettings();
+                    this.switchSettingsTab('stripe');
+                    return;
+                }
+
+                const order = {
+                    id: 'ORD-' + Date.now(),
+                    customer: 'Customer',
+                    items: [...this.cart],
+                    total: this.cart.reduce((sum, item) => sum + item.price, 0),
+                    date: new Date().toISOString(),
+                    status: 'Completed'
+                };
+
+                this.cart.forEach(cartItem => {
+                    const product = this.products.find(p => p.id === cartItem.id);
+                    if (product) {
+                        product.sales = (product.sales || 0) + 1;
+                    }
+                });
+
+                this.orders.push(order);
+                localStorage.setItem('orders', JSON.stringify(this.orders));
+                this.saveProducts();
+
+                this.showDownloadModal(this.cart);
+
+                if (window.gtag) {
+                    window.gtag('event', 'purchase', {
+                        transaction_id: order.id,
+                        value: order.total,
+                        currency: 'USD',
+                    });
+                }
+
+                this.cart = [];
+                this.saveCart();
+                this.renderCart();
+                this.renderProducts();
+
+                this.showToast('Order completed!');
+            }
+
+            showDownloadModal(items) {
+                const container = document.getElementById('download-files-list');
+                let allFiles = [];
+
+                items.forEach(item => {
+                    if (item.files) {
+                        item.files.forEach(file => {
+                            allFiles.push({
+                                name: file.name,
+                                productName: item.name,
+                            });
+                        });
+                    }
+                });
+
+                if (allFiles.length === 0) {
+                    container.innerHTML = '<p class="text-center text-slate-500">No files to download</p>';
+                } else {
+                    container.innerHTML = allFiles.map(file => `
+                        <div class="file-preview">
+                            <div class="file-icon ${this.getFileIcon(this.getFileType(file.name))}">
+                                <i class="fa-solid fa-${this.getFileIcon(this.getFileType(file.name))}"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">${file.name}</p>
+                                <p class="text-xs text-slate-500">${file.productName}</p>
+                            </div>
+                            <button class="btn-primary text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:shadow-lg transition">
+                                <i class="fa-solid fa-download mr-1.5"></i> Download
+                            </button>
+                        </div>
+                    `).join('');
+                }
+
+                document.getElementById('download-panel').classList.remove('hidden');
+            }
+
+            toggleLogin() {
+                document.getElementById('login-panel').classList.toggle('hidden');
+            }
+
+            toggleDashboard() {
+                if (!this.isAdminLoggedIn) {
+                    alert('Please login as admin first!');
+                    this.toggleLogin();
+                    return;
+                }
+                document.getElementById('dashboard-panel').classList.toggle('hidden');
+                if (!document.getElementById('dashboard-panel').classList.contains('hidden')) {
+                    this.renderDashboard();
+                }
+            }
+
+            toggleSettings() {
+                if (!this.isAdminLoggedIn) {
+                    alert('Please login as admin first!');
+                    this.toggleLogin();
+                    return;
+                }
+                document.getElementById('settings-panel').classList.toggle('hidden');
+            }
+
+            toggleAdmin() {
+                if (!this.isAdminLoggedIn) {
+                    alert('Please login as admin first!');
+                    this.toggleLogin();
+                    return;
+                }
+                this.tempImageBase64 = '';
+                this.tempFiles = [];
+                document.getElementById('image-preview-container').innerHTML = '';
+                document.getElementById('files-preview-container').innerHTML = '';
+                document.getElementById('add-product-form').reset();
+                
+                document.getElementById('admin-panel').classList.toggle('hidden');
+            }
+
+            toggleCart() {
+                document.getElementById('cart-sidebar').classList.toggle('hidden');
+            }
+
+            switchTab(tabName) {
+                ['orders', 'products', 'files', 'analytics'].forEach(tab => {
+                    document.getElementById(`${tab}-tab`)?.classList.add('hidden-section');
+                    document.getElementById(`tab-${tab}`)?.classList.remove('tab-active');
+                    document.getElementById(`tab-${tab}`)?.classList.add('tab-inactive');
+                });
+                document.getElementById(`${tabName}-tab`)?.classList.remove('hidden-section');
+                document.getElementById(`tab-${tabName}`)?.classList.remove('tab-inactive');
+                document.getElementById(`tab-${tabName}`)?.classList.add('tab-active');
+            }
+
+            switchSettingsTab(tabName) {
+                ['general', 'stripe', 'security', 'seo', 'email'].forEach(tab => {
+                    document.getElementById(`settings-form-${tab}`)?.classList.add('hidden-section');
+                    document.getElementById(`settings-tab-${tab}`)?.classList.remove('tab-active');
+                    document.getElementById(`settings-tab-${tab}`)?.classList.add('tab-inactive');
+                });
+                document.getElementById(`settings-form-${tabName}`)?.classList.remove('hidden-section');
+                document.getElementById(`settings-tab-${tabName}`)?.classList.remove('tab-inactive');
+                document.getElementById(`settings-tab-${tabName}`)?.classList.add('tab-active');
+            }
+
+            renderDashboard() {
+                const totalOrders = this.orders.length;
+                const totalRevenue = this.orders.reduce((sum, order) => sum + order.total, 0);
+                const productsSold = this.orders.reduce((sum, order) => sum + order.items.length, 0);
+
+                document.getElementById('total-orders').textContent = totalOrders;
+                document.getElementById('total-revenue').textContent = '$' + totalRevenue.toFixed(2);
+                document.getElementById('products-sold').textContent = productsSold;
+                document.getElementById('month-revenue').textContent = '$' + totalRevenue.toFixed(2);
+
+                const ordersBody = document.getElementById('orders-table-body');
+                if (this.orders.length === 0) {
+                    ordersBody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-500">No orders yet</td></tr>';
+                } else {
+                    ordersBody.innerHTML = this.orders.slice().reverse().map(order => `
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">#${order.id}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${order.customer}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${order.items.length} items</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">$${order.total.toFixed(2)}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${new Date(order.date).toLocaleDateString()}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    ${order.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+
+                const productsBody = document.getElementById('products-table-body');
+                productsBody.innerHTML = this.products.map(product => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${product.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">$${product.price.toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${product.files ? product.files.length : 0}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">${product.sales || 0}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <button onclick="app.deleteProduct(${product.id})" class="text-red-600 hover:text-red-900 transition mr-3">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+
+                const filesContainer = document.getElementById('files-list');
+                const allFiles = [];
+                this.products.forEach(product => {
+                    if (product.files) {
+                        product.files.forEach(file => {
+                            allFiles.push({ ...file, productName: product.name });
+                        });
+                    }
+                });
+
+                if (allFiles.length === 0) {
+                    filesContainer.innerHTML = '<p class="text-center text-slate-500 py-8">No files uploaded yet</p>';
+                } else {
+                    filesContainer.innerHTML = allFiles.map(file => `
+                        <div class="file-preview">
+                            <div class="file-icon ${file.type || 'doc'}">
+                                <i class="fa-solid fa-${this.getFileIcon(file.type || 'doc')}"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">${file.name}</p>
+                                <p class="text-xs text-slate-500">${file.productName} • ${this.formatFileSize(file.size)}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                const bestSeller = this.products.reduce((prev, current) => (prev.sales > current.sales) ? prev : current, this.products[0]);
+                document.getElementById('best-seller').textContent = bestSeller ? bestSeller.name : '-';
+            }
+
+            deleteProduct(id) {
+                if (confirm('Are you sure you want to delete this product?')) {
+                    this.products = this.products.filter(p => p.id !== id);
+                    this.saveProducts();
+                    this.renderProducts();
+                    this.renderDashboard();
+                    this.showToast('Product deleted');
+                }
+            }
+
+            saveSettings(e) {
+                e.preventDefault();
+                const settings = {
+                    storeName: document.getElementById('setting-store-name').value,
+                    domain: document.getElementById('setting-domain').value,
+                    heroTitle1: document.getElementById('setting-hero-1').value,
+                    heroTitle2: document.getElementById('setting-hero-2').value,
+                    heroDescription: document.getElementById('setting-hero-desc').value
+                };
+                localStorage.setItem('storeSettings', JSON.stringify(settings));
+                this.applySettings(settings);
+                this.showToast('Settings saved!');
+                this.toggleSettings();
+            }
+
+            saveStripeSettings(e) {
+                e.preventDefault();
+                this.testStripeConnection();
+                this.showToast('Stripe settings saved!');
+            }
+
+            changePassword(e) {
+                e.preventDefault();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                if (currentPassword !== this.adminCredentials.password) {
+                    alert('Current password is incorrect!');
+                    return;
+                }
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match!');
+                    return;
+                }
+                if (newPassword.length < 6) {
+                    alert('Password must be at least 6 characters!');
+                    return;
+                }
+
+                this.adminCredentials.password = newPassword;
+                localStorage.setItem('adminCredentials', JSON.stringify(this.adminCredentials));
+
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+
+                this.showToast('Password changed successfully!');
+                this.switchSettingsTab('general');
+            }
+
+            saveSEOSettings(e) {
+                e.preventDefault();
+                const settings = {
+                    metaTitle: document.getElementById('seo-meta-title').value,
+                    metaDescription: document.getElementById('seo-meta-description').value,
+                    keywords: document.getElementById('seo-keywords').value,
+                    gaId: document.getElementById('seo-google-analytics').value,
+                };
+                localStorage.setItem('seoSettings', JSON.stringify(settings));
+                
+                if (settings.metaTitle) document.title = settings.metaTitle;
+                
+                this.showToast('SEO settings saved!');
+                this.switchSettingsTab('general');
+            }
+
+            saveEmailSettings(e) {
+                e.preventDefault();
+                const settings = {
+                    adminEmail: document.getElementById('admin-email').value,
+                    supportEmail: document.getElementById('support-email').value,
+                    notificationsEnabled: document.getElementById('email-notifications').checked,
+                    sendReceipts: document.getElementById('email-receipts').checked,
+                };
+                localStorage.setItem('emailSettings', JSON.stringify(settings));
+                this.showToast('Email settings saved!');
+                this.switchSettingsTab('general');
+            }
+
+            logout() {
+                this.isAdminLoggedIn = false;
+                localStorage.setItem('isAdminLoggedIn', 'false');
+                document.getElementById('admin-links').classList.add('hidden-section');
+                document.getElementById('login-link').classList.remove('hidden-section');
+                this.showToast('Logged out successfully');
+            }
+
+            showToast(message) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = message;
+                toast.classList.remove('translate-y-24');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24');
+                }, 2500);
+            }
+
+            updateStructuredData(product) {
+                const structuredData = {
+                    "@context": "https://schema.org",
+                    "@type": "Product",
+                    "name": product.name,
+                    "description": product.description,
+                    "image": product.image,
+                    "offers": {
+                        "@type": "Offer",
+                        "price": product.price,
+                        "priceCurrency": "USD",
+                        "availability": "https://schema.org/InStock"
+                    }
+                };
+
+                let script = document.getElementById('structured-data');
+                if (!script) {
+                    script = document.createElement('script');
+                    script.type = 'application/ld+json';
+                    script.id = 'structured-data';
+                    document.head.appendChild(script);
+                }
+                script.text = JSON.stringify(structuredData);
+            }
+        }
+
+        // Initialize app
+        const app = new App();
+    </script>
+</body>
+</html>
